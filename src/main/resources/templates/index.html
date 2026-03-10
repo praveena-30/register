@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee</title>
+</head>
+<body>
+    <h2>Employee Form</h2>
+    <form th:action="@{/save}" th:object="${employee}" method="post">
+        <input type="hidden" th:field="*{id}">
+        
+        Name: <input type="text" th:field="*{name}" required><br><br>
+        Salary: <input type="number" th:field="*{salary}" step="0.01" required><br><br>
+        Tech: <input type="text" th:field="*{tech}" required><br><br>
+        
+        <button type="submit">Save</button>
+        <a href="/"><button type="button">Cancel</button></a>
+    </form>
+
+    <hr>
+
+    <h2>Employee List</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Tech</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:if="${employees.empty}">
+            <td colspan="5">No employees</td>
+        </tr>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.salary}"></td>
+            <td th:text="${emp.tech}"></td>
+            <td>
+                <a th:href="@{/edit/{id}(id=${emp.id})}">Edit</a> |
+                <a th:href="@{/delete/{id}(id=${emp.id})}" 
+                   onclick="return confirm('Delete?')">Delete</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
